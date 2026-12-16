@@ -1,0 +1,63 @@
+app/Http/Controllers/DashboardController.php
+  s_46b958f5c4d503::t_cc4325d1a66f33 1-16
+routes/console.php
+  s_46b958f5c4d503::t_6fb3080e0e1a70 61
+  s_46b958f5c4d503::t_5486fa3b23cc20 7
+  s_46b958f5c4d503::t_d32216c7de5149 58-60
+  s_46b958f5c4d503::t_f88139c21ccc51 62-64
+app/Http/Controllers/SessionController.php
+  s_46b958f5c4d503::t_cc4325d1a66f33 1-13,15,18,20-61
+  s_46b958f5c4d503::t_e7761e331ed8bb 14
+  s_46b958f5c4d503::t_921c291df78aed 16-17
+  s_46b958f5c4d503::t_c56bc96d23c339 19
+tests/Feature/ExampleTest.php
+  s_46b958f5c4d503::t_418d5e5b1e1616 13,15
+app/Models/User.php
+  s_46b958f5c4d503::t_5486fa3b23cc20 8,52
+  s_46b958f5c4d503::t_cc4325d1a66f33 24,51,53-54
+  s_46b958f5c4d503::t_6831516211d572 55
+resources/portfolio/index.html
+  s_46b958f5c4d503::t_38700eaaeb51e4 1-950
+app/Http/Controllers/PortfolioController.php
+  s_46b958f5c4d503::t_418d5e5b1e1616 17-22
+  s_46b958f5c4d503::t_cc4325d1a66f33 1-16,23-36,38-84
+  s_46b958f5c4d503::t_82a233ea0c6302 37
+app/Models/Portfolio.php
+  s_46b958f5c4d503::t_cc4325d1a66f33 1-29
+app/Support/PortfolioCsv.php
+  s_46b958f5c4d503::t_cc4325d1a66f33 1-34,36-43,45-48,57-75,77-164
+  s_46b958f5c4d503::t_6fb3080e0e1a70 35,44
+  s_46b958f5c4d503::t_82a233ea0c6302 55,76
+  s_46b958f5c4d503::t_ca907a8d4f3aa1 49-54,56
+README.md
+  s_46b958f5c4d503::t_6ab3f165445a38 1,5,7-14,16,18-20,22,24,26-28
+  s_46b958f5c4d503::t_c4dd051fdc060a 3
+tests/Feature/AuthenticationTest.php
+  s_46b958f5c4d503::t_6ab3f165445a38 1-59
+composer.json
+  s_46b958f5c4d503::t_c4dd051fdc060a 9
+tests/Feature/ApiVersionTest.php
+  s_46b958f5c4d503::t_6ab3f165445a38 1-15
+database/factories/UserFactory.php
+  s_46b958f5c4d503::t_901bbeb598b322 29
+tests/Feature/PortfolioTest.php
+  s_46b958f5c4d503::t_901bbeb598b322 60
+  s_46b958f5c4d503::t_6fb3080e0e1a70 63
+  s_46b958f5c4d503::t_6ab3f165445a38 1-59,61-62,64-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ac0b85439183c7ec234f3f964230e24b9cb1614e",
+  "prompts": {},
+  "sessions": {
+    "s_46b958f5c4d503": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "5b658a70-f058-4fb0-a190-e291456f5935",
+        "model": "unknown"
+      },
+      "human_author": "GacsPéter <gacspeter@raabcom.com>"
+    }
+  }
+}
