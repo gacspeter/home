@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="hu">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Portfólió</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                background: #f7f8f6;
+                color: #0f172a;
+                font: 14px system-ui;
+            }
+            .site-header {
+                background: white;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .site-nav {
+                max-width: 1152px;
+                margin: auto;
+                padding: 16px 32px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-weight: 700;
+                letter-spacing: -0.025em;
+            }
+            .brand-icon {
+                display: grid;
+                width: 40px;
+                height: 40px;
+                place-items: center;
+                border-radius: 12px;
+                background: #065f46;
+                color: white;
+                font-size: 18px;
+            }
+            main {
+                max-width: 1450px;
+                margin: auto;
+                padding: 48px 32px;
+            }
+            h1 {
+                font-size: clamp(30px, 4vw, 40px);
+                letter-spacing: -0.025em;
+                margin: 0;
+            }
+            h2 {
+                font-size: 18px;
+            }
+            p {
+                color: #64748b;
+            }
+            .portfolio-heading,
+            .toolbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+            .cards {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+                gap: 16px;
+                margin: 24px 0;
+            }
+            .card,
+            section {
+                background: white;
+                border: 1px solid #e2e8f0;
+                border-radius: 16px;
+                padding: 20px;
+                margin-bottom: 16px;
+            }
+            .card small {
+                color: #64748b;
+            }
+            .card strong {
+                display: block;
+                font-size: 25px;
+                margin-top: 12px;
+            }
+            button,
+            .nav-button {
+                border: 1px solid #e2e8f0;
+                background: white;
+                color: #475569;
+                padding: 10px 14px;
+                border-radius: 8px;
+                cursor: pointer;
+                font: inherit;
+                font-weight: 500;
+                text-decoration: none;
+                transition:
+                    background-color 0.15s,
+                    border-color 0.15s;
+            }
+            button.primary {
+                background: #065f46;
+                color: white;
+                border-color: #065f46;
+            }
+            button:hover:not(:disabled),
+            .nav-button:hover {
+                border-color: #cbd5e1;
+                background: #f8fafc;
+            }
+            button.primary:hover:not(:disabled) {
+                background: #047857;
+                border-color: #047857;
+            }
+            button:disabled {
+                cursor: not-allowed;
+                opacity: 0.6;
+            }
+            button:focus-visible,
+            .nav-button:focus-visible,
+            input:focus-visible,
+            select:focus-visible {
+                outline: 2px solid #047857;
+                outline-offset: 2px;
+            }
+            .fields {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+                gap: 12px;
+            }
+            label {
+                display: block;
+                color: #526174;
+                font-size: 12px;
+            }
+            input,
+            select {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #d5dce6;
+                border-radius: 6px;
+                margin-top: 5px;
+                font: inherit;
+                background: white;
+                color: #17263b;
+            }
+            .actions {
+                display: flex;
+                gap: 8px;
+                margin-top: 16px;
+            }
+            .scroll {
+                overflow: auto;
+            }
+            table {
+                border-collapse: collapse;
+                width: 100%;
+                white-space: nowrap;
+                font-variant-numeric: tabular-nums;
+            }
+            th,
+            td {
+                padding: 12px 10px;
+                text-align: right;
+                border-bottom: 1px solid #e8edf3;
+            }
+            th {
+                background: #f7f8f6;
+                color: #526174;
+                font-size: 12px;
+            }
+            th:first-child,
+            td:first-child {
+                text-align: left;
+            }
+            .pos {
+                color: #087d58;
+            }
+            .neg {
+                color: #bd3030;
+            }
+            svg {
+                width: 100%;
+                height: 220px;
+            }
+            .legend {
+                display: flex;
+                gap: 20px;
+                color: #526174;
+                font-size: 12px;
+            }
+            .dot {
+                display: inline-block;
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                margin-right: 5px;
+            }
+            #status {
+                min-height: 20px;
+                color: #526174;
+            }
+            @media (max-width: 600px) {
+                .site-nav {
+                    padding: 16px 20px;
+                }
+                main {
+                    padding: 32px 20px;
+                }
+                .card strong {
+                    font-size: 20px;
+                }
+            }
+            [hidden] {
+                display: none !important;
+            }
+            .card strong {
+                font-size: 23px;
+            }
+            .actions {
+                flex-wrap: wrap;
+            }
+            #status {
+                white-space: pre-wrap;
+            }
+            .hint {
+                background: #f7f8f6;
+                padding: 12px;
+                border-radius: 8px;
+            }
+            td button {
+                padding: 6px 9px;
+            }
+            .fields {
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+                align-items: stretch;
+            }
+            .fields label {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 6px;
+                min-width: 0;
+            }
+            .fields label input,
+            .fields label select {
+                margin-top: auto;
+            }
+            .fields label:has([name='currentValue']) {
+                grid-column: span 2;
+            }
+            @media (max-width: 600px) {
+                .fields label:has([name='currentValue']) {
+                    grid-column: 1/-1;
+                }
+            }
+            .chart-wrap {
+                overflow-x: auto;
+            }
+            #chart {
+                min-width: 600px;
+                height: auto;
+                display: block;
+            }
+            .chart-options {
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            .chart-options select {
+                width: auto;
+            }
+            .legend {
+                flex-wrap: wrap;
+            }
+            /* Eseménynapló: eseménytípus szerinti színezés */
+            #rows tr[data-event='snapshot'] {
+                --event-bg: #eff6ff;
+                --event-color: #1d4ed8;
+            }
+            #rows tr[data-event='deposit'] {
+                --event-bg: #ecfdf3;
+                --event-color: #166534;
+            }
+            #rows tr[data-event='interest'] {
+                --event-bg: #fff7e6;
+                --event-color: #92400e;
+            }
+            #rows tr[data-event='sell'] {
+                --event-bg: #fef2f2;
+                --event-color: #b91c1c;
+            }
+            #rows tr[data-event='opening'] {
+                --event-bg: #f3e8ff;
+                --event-color: #6b21a8;
+            }
+            #rows tr {
+                background: var(--event-bg);
+            }
+            #rows tr td:first-child {
+                box-shadow: inset 4px 0 var(--event-color);
+            }
+            #rows tr td:nth-child(2) {
+                color: var(--event-color);
+                font-weight: 700;
+            }
+            #rows tr:hover td {
+                background: rgba(0, 0, 0, 0.035);
+            }
+            .event-legend {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px 16px;
+                margin: 12px 0;
+                color: #526174;
+                font-size: 12px;
+            }
+        </style>
+    </head>
+    <body>
+        <header class="site-header">
+            <nav class="site-nav" aria-label="Fő navigáció">
+                <div class="brand"><span class="brand-icon" aria-hidden="true">M</span><span>Műhely</span></div>
+                <a class="nav-button" href="/">← Kezdőlap</a>
+            </nav>
+        </header>
+        <main>
+            <div class="portfolio-heading">
+                <div>
+                    <h1>Portfólió</h1>
+                    <p>Eseményalapú nyilvántartás · HUF</p>
+                </div>
+                <div>
+                    <button id="reload">Újraolvasás</button>
+                    <p id="connection" role="status">Adatok betöltése…</p>
+                </div>
+            </div>
+            <div id="cards" class="cards"></div>
+            <section>
+                <h2>Befektetések utolsó ismert állapota</h2>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kategória</th>
+                                <th>Tőke</th>
+                                <th>Érték</th>
+                                <th>Nem realizált</th>
+                                <th>Realizált</th>
+                                <th>Teljes hozam</th>
+                                <th>Utolsó aktualizálás</th>
+                                <th>Adat kora</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assets"></tbody>
+                    </table>
+                </div>
+            </section>
+            <section>
+                <h2 id="formTitle">Új bejegyzés</h2>
+                <form id="form" novalidate>
+                    <div class="fields">
+                        <label>Dátum<input type="date" name="date" required /></label
+                        ><label
+                            >Típus<select name="type">
+                                <option value="snapshot">Általános</option>
+                                <option value="deposit">Betét</option>
+                                <option value="interest">Kivétel – kamat</option>
+                                <option value="sell">Kivétel – pozíció lezárása</option>
+                                <option value="opening">Nyitóállapot</option>
+                            </select></label
+                        ><label data-show="deposit interest sell"
+                            >Befektetés<select name="asset">
+                                <option value="bond">Állampapír</option>
+                                <option value="etf">ETF</option>
+                            </select></label
+                        ><label data-show="deposit interest sell"
+                            >Összeg (Ft)<input name="amount" type="number" min="0.01" step="0.01" /></label
+                        ><label data-show="deposit interest sell"
+                            >Tranzakció utáni aktuális érték&nbsp;(Ft)<input
+                                name="currentValue"
+                                type="number"
+                                min="0"
+                                step="0.01" /></label
+                        ><label data-show="sell"
+                            >Bekerülési érték (Ft)<input name="costBasis" type="number" min="0" step="0.01" /></label
+                        ><label data-show="opening"
+                            >Állampapír tőke<input name="bondCapital" type="number" min="0" step="0.01" /></label
+                        ><label data-show="snapshot opening"
+                            >Állampapír aktuális értéke<input
+                                name="bondValue"
+                                type="number"
+                                min="0"
+                                step="0.01" /></label
+                        ><label data-show="opening"
+                            >ETF tőke<input name="etfCapital" type="number" min="0" step="0.01" /></label
+                        ><label data-show="snapshot opening"
+                            >ETF aktuális értéke<input name="etfValue" type="number" min="0" step="0.01" /></label
+                        ><label>Megjegyzés<input name="note" maxlength="500" /></label>
+                    </div>
+                    <p class="hint" id="hint"></p>
+                    <div class="actions">
+                        <button type="submit" class="primary">Mentés</button
+                        ><button type="button" id="cancel">Mégse / új</button>
+                    </div>
+                </form>
+                <p id="status" role="status"></p>
+            </section>
+            <section>
+                <div class="toolbar">
+                    <h2 id="chartTitle">Portfólió alakulása – utolsó ismert értékek</h2>
+                    <div class="chart-options">
+                        <label
+                            >Nézet<select id="chartMode">
+                                <option value="all">Teljes portfólió</option>
+                                <option value="bond">Állampapír</option>
+                                <option value="etf">ETF</option>
+                            </select></label
+                        ><label
+                            >Skála<select id="chartScale">
+                                <option value="auto">Részletes (automatikus)</option>
+                                <option value="zero">Nullától</option>
+                            </select></label
+                        >
+                    </div>
+                </div>
+                <div class="legend">
+                    <span><i class="dot" style="background: #047857"></i>Aktuális érték</span
+                    ><span><i class="dot" style="background: #94a3b8"></i>Tőke</span>
+                </div>
+                <div class="chart-wrap">
+                    <svg
+                        id="chart"
+                        viewBox="0 0 900 320"
+                        role="img"
+                        aria-label="Tőke és aktuális érték időbeli alakulása"
+                    ></svg>
+                </div>
+                <p id="chartInfo"></p>
+            </section>
+            <section>
+                <div class="toolbar">
+                    <h2>Eseménynapló</h2>
+                    <label
+                        >Szűrés<select id="filter">
+                            <option value="">Mind</option>
+                            <option value="snapshot">Általános</option>
+                            <option value="deposit">Betét</option>
+                            <option value="interest">Kamat</option>
+                            <option value="sell">Pozíció lezárása</option>
+                            <option value="opening">Nyitóállapot</option>
+                        </select></label
+                    >
+                </div>
+                <div class="event-legend" aria-label="Eseménytípusok színei">
+                    <span><i class="dot" style="background: #1d4ed8"></i>Általános</span
+                    ><span><i class="dot" style="background: #166534"></i>Betét</span
+                    ><span><i class="dot" style="background: #92400e"></i>Kamatkivétel</span
+                    ><span><i class="dot" style="background: #b91c1c"></i>Pozíció lezárása</span
+                    ><span><i class="dot" style="background: #6b21a8"></i>Nyitóállapot</span>
+                </div>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Dátum</th>
+                                <th>Esemény</th>
+                                <th>Kategória</th>
+                                <th>Összeg</th>
+                                <th>Állampapír tőke</th>
+                                <th>Állampapír érték</th>
+                                <th>ETF tőke</th>
+                                <th>ETF érték</th>
+                                <th>Realizált összesen</th>
+                                <th>Teljes hozam</th>
+                                <th>Megjegyzés</th>
+                                <th>Művelet</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+            </section>
+            <p>
+                Az adatok a saját fiókodhoz tartozó adatbázisban találhatók. Azonos dátumon a rögzítési sorrend számít.
+            </p>
+        </main>
+        <script>
+            const $ = (id) => document.getElementById(id),
+                form = $('form'),
+                F = form.elements,
+                types = {
+                    opening: 'Nyitóállapot',
+                    snapshot: 'Általános',
+                    deposit: 'Betét',
+                    interest: 'Kivétel – kamat',
+                    sell: 'Kivétel – pozíció',
+                },
+                names = { bond: 'Állampapír', etf: 'ETF' },
+                headers = [
+                    'id',
+                    'date',
+                    'type',
+                    'asset',
+                    'amount',
+                    'costBasis',
+                    'bondCapital',
+                    'bondValue',
+                    'etfCapital',
+                    'etfValue',
+                    'currentValue',
+                    'note',
+                ],
+                nums = headers.slice(4, 11),
+                fmt = (n) => new Intl.NumberFormat('hu-HU', { maximumFractionDigits: 2 }).format(n),
+                money = (n) => fmt(n) + ' Ft',
+                uid = () => globalThis.crypto?.randomUUID?.() || Date.now() + '-' + Math.random();
+            let data = [],
+                editing = null;
+            const zero = () => ({ bond: { c: 0, v: 0, r: 0, d: null }, etf: { c: 0, v: 0, r: 0, d: null } }),
+                total = (s, k) => s.bond[k] + s.etf[k],
+                profit = (s) => total(s, 'v') - total(s, 'c') + total(s, 'r'),
+                round = (n) => Math.round(n * 100) / 100;
+            function replay(list) {
+                let s = zero(),
+                    ids = new Set();
+                return [...list]
+                    .sort((a, b) => a.date.localeCompare(b.date))
+                    .map((e, i) => {
+                        const fail = (m) => {
+                            throw Error(e.date + ' – ' + m);
+                        };
+                        if (!e.id || ids.has(e.id)) fail('Hibás vagy ismétlődő azonosító');
+                        ids.add(e.id);
+                        if (
+                            !/^\d{4}-\d{2}-\d{2}$/.test(e.date) ||
+                            !Number.isFinite(Date.parse(e.date)) ||
+                            new Date(e.date).toISOString().slice(0, 10) !== e.date ||
+                            !Object.hasOwn(types, e.type)
+                        )
+                            fail('Hibás dátum vagy típus');
+                        const n = (k) => {
+                            if (e[k] === '' || e[k] == null || !Number.isFinite(Number(e[k])) || Number(e[k]) < 0)
+                                fail('Hibás összeg: ' + k);
+                            return Number(e[k]);
+                        };
+                        if (e.type === 'opening' || e.type === 'snapshot') {
+                            if (e.type === 'opening' && i !== 0) fail('Nyitóállapot csak az első esemény lehet');
+                            for (const a of ['bond', 'etf']) {
+                                s[a].v = n(a + 'Value');
+                                s[a].d = e.date;
+                                if (e.type === 'opening') s[a].c = n(a + 'Capital');
+                            }
+                        } else {
+                            if (!Object.hasOwn(names, e.asset)) fail('Ismeretlen befektetés');
+                            const a = s[e.asset],
+                                m = n('amount');
+                            if (m <= 0) fail('Az összeg legyen pozitív');
+                            if (e.type === 'deposit') {
+                                a.c += m;
+                            } else {
+                                if (e.type === 'interest') a.r += m;
+                                else {
+                                    const c = n('costBasis');
+                                    a.c -= c;
+                                    a.r += m - c;
+                                }
+                            }
+                            a.v = n('currentValue');
+                            a.d = e.date;
+                        }
+                        for (const a of Object.values(s)) {
+                            for (const k of ['c', 'v', 'r']) a[k] = round(a[k]);
+                            if (a.c < 0 || a.v < 0) fail('Negatív tőke vagy érték. Ellenőrizd a bekerülési értéket.');
+                        }
+                        return { e, s: JSON.parse(JSON.stringify(s)) };
+                    });
+            }
+            let revision = 0,
+                loaded = false,
+                busy = false;
+            function lock() {
+                form.querySelectorAll('button').forEach((b) => (b.disabled = !loaded || busy));
+                $('rows')
+                    .querySelectorAll('button')
+                    .forEach((b) => (b.disabled = !loaded || busy));
+                $('reload').disabled = busy;
+            }
+            function csrf() {
+                const cookie = document.cookie.split('; ').find((x) => x.startsWith('XSRF-TOKEN='));
+                if (!cookie) throw Error('Hiányzik a biztonsági token. Frissítsd az oldalt.');
+                return decodeURIComponent(cookie.slice('XSRF-TOKEN='.length));
+            }
+            async function commit(next) {
+                if (!loaded || busy) return;
+                busy = true;
+                lock();
+                try {
+                    replay(next);
+                    const response = await fetch('/portfolio/data', {
+                        method: 'PUT',
+                        credentials: 'same-origin',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Accept: 'application/json',
+                            'X-XSRF-TOKEN': csrf(),
+                        },
+                        body: JSON.stringify({ csv: serialize(next), revision }),
+                    });
+                    if (!response.ok)
+                        throw Error(
+                            response.status === 409
+                                ? 'Az adatokat máshol módosították. Olvasd újra az adatokat, majd ismételd meg a módosítást.'
+                                : response.status === 401
+                                  ? 'A munkamenet lejárt. Jelentkezz be újra.'
+                                  : 'A mentés nem sikerült (' + response.status + ').',
+                        );
+                    const result = await response.json();
+                    revision = result.revision;
+                    data = next;
+                    render();
+                    reset();
+                    $('status').textContent = 'Mentve az adatbázisba.';
+                } catch (e) {
+                    $('status').textContent = e.message;
+                } finally {
+                    busy = false;
+                    lock();
+                }
+            }
+            function fields() {
+                const t = F.type.value;
+                document.querySelectorAll('[data-show]').forEach((l) => {
+                    const on = l.dataset.show.split(' ').includes(t);
+                    l.hidden = !on;
+                    const control = l.querySelector('input,select');
+                    control.disabled = !on;
+                    control.required = on;
+                });
+                $('hint').textContent = {
+                    opening: 'Meglévő befektetések induló állapota.',
+                    snapshot: 'Csak az aktuális értékek változnak.',
+                    deposit: 'A tőke nő; add meg a tranzakció utáni tényleges értéket.',
+                    interest:
+                        'A kamat realizált hozam; a tőke változatlan. Add meg a kamatfizetés utáni tényleges értéket.',
+                    sell: 'A tőke a bekerülési értékkel csökken. Add meg az eladás utáni tényleges értéket.',
+                }[t];
+            }
+            function reset() {
+                editing = null;
+                form.reset();
+                F.date.value = new Date().toLocaleDateString('sv-SE');
+                const s = replay(data).at(-1)?.s || zero();
+                for (const a of ['bond', 'etf']) {
+                    F[a + 'Value'].value = s[a].v;
+                    F[a + 'Capital'].value = s[a].c;
+                }
+                $('formTitle').textContent = 'Új bejegyzés';
+                fields();
+            }
+            function cells(tr, values) {
+                for (const x of values) {
+                    const td = tr.insertCell();
+                    td.textContent = typeof x === 'number' ? fmt(x) : x;
+                }
+            }
+            function render() {
+                const all = replay(data),
+                    s = all.at(-1)?.s || zero();
+                $('cards').innerHTML = [
+                    ['Befektetett tőke', total(s, 'c')],
+                    ['Utolsó ismert összérték', total(s, 'v')],
+                    ['Nem realizált hozam', total(s, 'v') - total(s, 'c')],
+                    ['Realizált hozam', total(s, 'r')],
+                    ['Teljes hozam', profit(s)],
+                ]
+                    .map(
+                        ([k, v]) =>
+                            `<div class="card"><small>${k}</small><strong class="${k.includes('hozam') ? (v < 0 ? 'neg' : 'pos') : ''}">${money(v)}</strong></div>`,
+                    )
+                    .join('');
+                $('assets').replaceChildren();
+                for (const a of ['bond', 'etf']) {
+                    const x = s[a];
+                    cells($('assets').insertRow(), [
+                        names[a],
+                        x.c,
+                        x.v,
+                        x.v - x.c,
+                        x.r,
+                        x.v - x.c + x.r,
+                        x.d || 'Nincs adat',
+                        x.d
+                            ? Math.round(
+                                  (Date.parse(new Date().toLocaleDateString('sv-SE')) - Date.parse(x.d)) / 86400000,
+                              ) + ' nap'
+                            : '—',
+                    ]);
+                }
+                $('rows').replaceChildren();
+                for (const { e, s } of all) {
+                    if ($('filter').value && $('filter').value !== e.type) continue;
+                    const tr = $('rows').insertRow();
+                    tr.dataset.event = e.type;
+                    cells(tr, [
+                        e.date,
+                        types[e.type],
+                        names[e.asset] || '—',
+                        e.amount ?? '—',
+                        s.bond.c,
+                        s.bond.v,
+                        s.etf.c,
+                        s.etf.v,
+                        total(s, 'r'),
+                        profit(s),
+                        e.note || '',
+                    ]);
+                    const td = tr.insertCell();
+                    for (const [label, fn] of [
+                        [
+                            'Módosítás',
+                            () => {
+                                editing = e.id;
+                                form.reset();
+                                for (const k of headers.slice(1)) F[k].value = e[k] ?? '';
+                                if (!e.asset) F.asset.value = 'bond';
+                                fields();
+                                $('formTitle').textContent = 'Bejegyzés módosítása';
+                                form.scrollIntoView({ behavior: 'smooth' });
+                            },
+                        ],
+                        [
+                            'Törlés',
+                            () => {
+                                if (confirm('Törlöd az eseményt?'))
+                                    try {
+                                        commit(data.filter((x) => x.id !== e.id));
+                                    } catch (err) {
+                                        $('status').textContent = err.message;
+                                    }
+                            },
+                        ],
+                    ]) {
+                        const b = document.createElement('button');
+                        b.textContent = label;
+                        b.onclick = fn;
+                        td.append(b, ' ');
+                    }
+                }
+                draw(
+                    all.map(({ e, s }) => ({
+                        date: e.date,
+                        bondCapital: s.bond.c,
+                        etfCapital: s.etf.c,
+                        bondValue: s.bond.v,
+                        etfValue: s.etf.v,
+                    })),
+                );
+            }
+            const cap = (r) => r.bondCapital + r.etfCapital,
+                val = (r) => r.bondValue + r.etfValue;
+            function draw(all) {
+                const s = $('chart'),
+                    mode = $('chartMode').value,
+                    fromZero = $('chartScale').value === 'zero';
+                const c = mode === 'all' ? cap : (r) => r[mode + 'Capital'],
+                    v = mode === 'all' ? val : (r) => r[mode + 'Value'];
+                $('chartTitle').textContent =
+                    (mode === 'all' ? 'Portfólió' : names[mode]) + ' alakulása – utolsó ismert értékek';
+                if (!all.length) {
+                    s.innerHTML = '<text x="450" y="150" text-anchor="middle">Nincs adat</text>';
+                    $('chartInfo').textContent = '';
+                    return;
+                }
+                const values = all.flatMap((r) => [c(r), v(r)]),
+                    lo = Math.min(...values),
+                    hi = Math.max(...values),
+                    pad = Math.max((hi - lo) * 0.12, hi * 0.0005, 1);
+                const min = fromZero ? 0 : Math.max(0, lo - pad),
+                    max = Math.max(min + 1, hi + pad),
+                    left = 115,
+                    right = 875,
+                    top = 20,
+                    bottom = 260;
+                const x = (i) =>
+                        all.length === 1 ? (left + right) / 2 : left + (i * (right - left)) / (all.length - 1),
+                    y = (n) => bottom - ((n - min) / (max - min)) * (bottom - top);
+                let h = '';
+                for (let i = 0; i <= 5; i++) {
+                    const n = min + ((max - min) * i) / 5;
+                    h += `<line x1="${left}" x2="${right}" y1="${y(n)}" y2="${y(n)}" stroke="#e1e6ee"/><text x="${left - 8}" y="${y(n) + 4}" text-anchor="end" font-size="11" fill="#64748b">${fmt(Math.round(n))} Ft</text>`;
+                }
+                for (const [fn, color, label, dash] of [
+                    [c, '#64748b', 'Tőke', '6 4'],
+                    [v, '#047857', 'Aktuális érték', 'none'],
+                ]) {
+                    if (all.length > 1)
+                        h += `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-dasharray="${dash}" points="${all.map((r, i) => x(i) + ',' + y(fn(r))).join(' ')}"/>`;
+                    all.forEach(
+                        (r, i) =>
+                            (h += `<circle cx="${x(i)}" cy="${y(fn(r))}" r="4" fill="${color}"><title>${r.date} – ${label}: ${money(fn(r))}</title></circle>`),
+                    );
+                }
+                const step = Math.max(1, Math.ceil((all.length - 1) / 5));
+                all.forEach((r, i) => {
+                    if (i === 0 || i === all.length - 1 || (i % step === 0 && i < all.length - 1 - step / 2))
+                        h += `<text x="${x(i)}" y="285" text-anchor="middle" font-size="11" fill="#64748b">${r.date}</text>`;
+                });
+                s.innerHTML = h;
+                $('chartInfo').textContent =
+                    all.length === 1
+                        ? 'Egyetlen rögzített állapot van; az időbeli változáshoz további bejegyzés szükséges.'
+                        : `${all.length} esemény · ${fromZero ? 'Nullától induló' : 'Nagyított, automatikus'} skála · Az események rögzítési sorrendben, azonos távolságra jelennek meg. A pontok fölé húzva az egeret a pontos érték látható. ` +
+                          (lo === hi ? 'A rögzített értékek nem változtak.' : '');
+            }
+            $('chartMode').onchange = render;
+            $('chartScale').onchange = render;
+            F.type.onchange = fields;
+            form.onsubmit = async (ev) => {
+                ev.preventDefault();
+                $('status').textContent = '';
+                try {
+                    fields();
+                    for (const control of form.querySelectorAll('input,select')) {
+                        if (control.disabled) continue;
+                        if (!control.checkValidity()) {
+                            const label = control.closest('label')?.firstChild?.textContent?.trim() || control.name;
+                            $('status').textContent = label + ': ' + control.validationMessage;
+                            control.focus();
+                            control.reportValidity();
+                            return;
+                        }
+                    }
+                    const e = { id: editing || uid() };
+                    for (const [k, v] of new FormData(form)) e[k] = nums.includes(k) && v !== '' ? Number(v) : v;
+                    await commit(editing ? data.map((x) => (x.id === editing ? e : x)) : [...data, e]);
+                } catch (err) {
+                    $('status').textContent = 'Mentési hiba: ' + err.message;
+                }
+            };
+            $('cancel').onclick = reset;
+            $('filter').onchange = render;
+            function csvCell(v) {
+                return '"' + String(v ?? '').replaceAll('"', '""') + '"';
+            }
+            function parseCSV(t) {
+                let rows = [],
+                    row = [],
+                    v = '',
+                    q = false;
+                for (let i = 0; i < t.length; i++) {
+                    const c = t[i];
+                    if (q) {
+                        if (c === '"') {
+                            if (t[i + 1] === '"') {
+                                v += '"';
+                                i++;
+                            } else q = false;
+                        } else v += c;
+                    } else if (c === '"' && !v) q = true;
+                    else if (c === ';') {
+                        row.push(v);
+                        v = '';
+                    } else if (c === '\n' || c === '\r') {
+                        if (c === '\r' && t[i + 1] === '\n') i++;
+                        row.push(v);
+                        rows.push(row);
+                        row = [];
+                        v = '';
+                    } else v += c;
+                }
+                if (q) throw Error('Lezáratlan CSV mező');
+                if (v || row.length) {
+                    row.push(v);
+                    rows.push(row);
+                }
+                return rows;
+            }
+            function serialize(list) {
+                return (
+                    '\ufeff' +
+                    [headers, ...list.map((e) => headers.map((k) => e[k] ?? ''))]
+                        .map((r) => r.map(csvCell).join(';'))
+                        .join('\r\n')
+                );
+            }
+            function decode(raw) {
+                const rows = parseCSV(raw.replace(/^\ufeff/, ''));
+                const h = rows.shift();
+                if (!h || h.join(';') !== headers.join(';')) throw Error('Érvénytelen CSV fejléc.');
+                const next = rows
+                    .filter((r) => r.some(Boolean))
+                    .map((r) => {
+                        if (r.length !== headers.length) throw Error('Hibás oszlopszám');
+                        return Object.fromEntries(
+                            headers.map((k, i) => [k, nums.includes(k) && r[i] !== '' ? Number(r[i]) : r[i]]),
+                        );
+                    });
+                replay(next);
+                return next;
+            }
+            async function load() {
+                if (busy) return;
+                busy = true;
+                lock();
+                try {
+                    const response = await fetch('/portfolio/data', {
+                        credentials: 'same-origin',
+                        headers: { Accept: 'application/json' },
+                        cache: 'no-store',
+                    });
+                    if (!response.ok)
+                        throw Error(
+                            response.status === 401
+                                ? 'A munkamenet lejárt. Jelentkezz be újra.'
+                                : 'Az adatok betöltése nem sikerült (' + response.status + ').',
+                        );
+                    const result = await response.json();
+                    const next = decode(result.csv);
+                    data = next;
+                    revision = result.revision;
+                    loaded = true;
+                    render();
+                    reset();
+                    $('connection').textContent = 'Csatlakoztatva: adatbázis';
+                    $('status').textContent = 'Adatok betöltve.';
+                } catch (e) {
+                    $('connection').textContent = 'Nincs kapcsolat az adatbázissal.';
+                    $('status').textContent = e.message;
+                } finally {
+                    busy = false;
+                    lock();
+                }
+            }
+            $('reload').onclick = load;
+            reset();
+            render();
+            lock();
+            load();
+        </script>
+    </body>
+</html>
