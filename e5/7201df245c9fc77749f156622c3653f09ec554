@@ -1,0 +1,122 @@
+.editorconfig
+  h_eb33c09051e127 1-18
+.env.example
+  h_eb33c09051e127 1-65
+.gitattributes
+  h_eb33c09051e127 1-11
+.gitignore
+  h_eb33c09051e127 1-24
+README.md
+  h_eb33c09051e127 1-59
+app/Http/Controllers/Controller.php
+  h_eb33c09051e127 1-8
+app/Models/User.php
+  h_eb33c09051e127 1-49
+app/Providers/AppServiceProvider.php
+  h_eb33c09051e127 1-24
+artisan
+  h_eb33c09051e127 1-18
+bootstrap/app.php
+  h_eb33c09051e127 1-18
+bootstrap/cache/.gitignore
+  h_eb33c09051e127 1-2
+bootstrap/providers.php
+  h_eb33c09051e127 1-7
+composer.json
+  h_eb33c09051e127 1-86
+composer.lock
+  h_eb33c09051e127 1-8487
+config/app.php
+  h_eb33c09051e127 1-126
+config/auth.php
+  h_eb33c09051e127 1-117
+config/cache.php
+  h_eb33c09051e127 1-117
+config/database.php
+  h_eb33c09051e127 1-184
+config/filesystems.php
+  h_eb33c09051e127 1-80
+config/logging.php
+  h_eb33c09051e127 1-132
+config/mail.php
+  h_eb33c09051e127 1-118
+config/queue.php
+  h_eb33c09051e127 1-129
+config/services.php
+  h_eb33c09051e127 1-38
+config/session.php
+  h_eb33c09051e127 1-217
+database/.gitignore
+  h_eb33c09051e127 1
+database/factories/UserFactory.php
+  h_eb33c09051e127 1-45
+database/migrations/0001_01_01_000000_create_users_table.php
+  h_eb33c09051e127 1-49
+database/migrations/0001_01_01_000001_create_cache_table.php
+  h_eb33c09051e127 1-35
+database/migrations/0001_01_01_000002_create_jobs_table.php
+  h_eb33c09051e127 1-57
+database/seeders/DatabaseSeeder.php
+  h_eb33c09051e127 1-25
+package.json
+  h_eb33c09051e127 1-17
+phpunit.xml
+  h_eb33c09051e127 1-36
+public/.htaccess
+  h_eb33c09051e127 1-25
+public/index.php
+  h_eb33c09051e127 1-20
+public/robots.txt
+  h_eb33c09051e127 1-2
+resources/css/app.css
+  h_eb33c09051e127 1-11
+resources/js/app.js
+  h_eb33c09051e127 1
+resources/js/bootstrap.js
+  h_eb33c09051e127 1-4
+resources/views/welcome.blade.php
+  h_eb33c09051e127 1-277
+routes/console.php
+  h_eb33c09051e127 1-8
+routes/web.php
+  h_eb33c09051e127 1-7
+storage/app/.gitignore
+  h_eb33c09051e127 1-4
+storage/app/private/.gitignore
+  h_eb33c09051e127 1-2
+storage/app/public/.gitignore
+  h_eb33c09051e127 1-2
+storage/framework/.gitignore
+  h_eb33c09051e127 1-9
+storage/framework/cache/.gitignore
+  h_eb33c09051e127 1-3
+storage/framework/cache/data/.gitignore
+  h_eb33c09051e127 1-2
+storage/framework/sessions/.gitignore
+  h_eb33c09051e127 1-2
+storage/framework/testing/.gitignore
+  h_eb33c09051e127 1-2
+storage/framework/views/.gitignore
+  h_eb33c09051e127 1-2
+storage/logs/.gitignore
+  h_eb33c09051e127 1-2
+tests/Feature/ExampleTest.php
+  h_eb33c09051e127 1-19
+tests/TestCase.php
+  h_eb33c09051e127 1-10
+tests/Unit/ExampleTest.php
+  h_eb33c09051e127 1-16
+vite.config.js
+  h_eb33c09051e127 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e57201df245c9fc77749f156622c3653f09ec554",
+  "prompts": {},
+  "humans": {
+    "h_eb33c09051e127": {
+      "author": "GacsPéter <gacspeter@raabcom.com>"
+    }
+  }
+}
